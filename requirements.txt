@@ -1,0 +1,4 @@
+dask[array]>=2026.1,<2027
+matplotlib>=3.9,<4
+numpy>=2.0,<3
+

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-projekat-4-optimizacija"
+version = "1.0.0"
+description = "Profilisanje, NumPy optimizacija i Dask skaliranje obrade senzorskih podataka"
+requires-python = ">=3.12"
+dependencies = [
+    "dask[array]>=2026.1,<2027",
+    "matplotlib>=3.9,<4",
+    "numpy>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.9,<1",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
